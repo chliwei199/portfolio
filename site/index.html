@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Experience &amp; Projects</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-ring: rgba(37, 99, 235, 0.16);
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 52px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .hero-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--subtle);
+      font-size: 0.96rem;
+    }
+
+    /* Alternating Left / Right Timeline (Oldest → Latest) */
+    .timeline {
+      position: relative;
+      padding: 12px 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(to bottom, #cbd5e1, var(--accent));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 0 36px 36px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item.right {
+      left: 50%;
+      text-align: left;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 4px var(--accent-ring);
+      z-index: 2;
+    }
+
+    .timeline-item.left .timeline-dot {
+      right: -7px;
+    }
+
+    .timeline-item.right .timeline-dot {
+      left: -7px;
+    }
+
+    .timeline-item.latest .timeline-dot {
+      width: 16px;
+      height: 16px;
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.24);
+    }
+
+    .timeline-item.left.latest .timeline-dot {
+      right: -8px;
+    }
+
+    .timeline-item.right.latest .timeline-dot {
+      left: -8px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .timeline-item.latest .timeline-card {
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .period {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .role {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .company {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+
+    .description {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .timeline-item.left .tags {
+      justify-content: flex-end;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .timeline-axis-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Projects Grid */
+    .projects-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .project-card h3 a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-card h3 a:hover {
+      text-decoration: underline;
+    }
+
+    .project-card p {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .project-meta {
+      font-size: 0.82rem;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px;
+      color: var(--subtle);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.85rem;
+      color: var(--subtle);
+    }
+
+    /* Mobile: Collapse to single-column left spine */
+    @media (max-width: 720px) {
+      .timeline::before {
+        left: 16px;
+      }
+
+      .timeline-item,
+      .timeline-item.left,
+      .timeline-item.right {
+        width: 100%;
+        left: 0;
+        padding: 0 0 28px 44px;
+        text-align: left;
+      }
+
+      .timeline-item.left .timeline-dot,
+      .timeline-item.right .timeline-dot,
+      .timeline-item.left.latest .timeline-dot,
+      .timeline-item.right.latest .timeline-dot {
+        left: 9px;
+        right: auto;
+      }
+
+      .timeline-item.left .tags {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">Cloud &amp; Software Developer</span>
+      <h1>My Portfolio</h1>
+      <p class="subtitle">
+        Hosted on AWS S3 + CloudFront, provisioned with Terraform (IaC), and deployed automatically with GitHub Actions OIDC.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#experience">Experience Timeline</a>
+        <a class="btn btn-secondary" href="#projects">GitHub Projects</a>
+        <a class="btn btn-secondary" href="https://github.com/chliwei199" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <h2>Experience Timeline</h2>
+          <p>Ordered chronologically from earliest role to latest (replace sample entries in the script below).</p>
+        </div>
+
+        <div class="timeline-axis-labels">
+          <span>Earliest</span>
+          <span>Latest</span>
+        </div>
+
+        <div id="timeline" class="timeline" aria-label="Experience timeline from earliest to latest"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>GitHub Projects</h2>
+          <p>Automatically loaded from GitHub's public REST API.</p>
+        </div>
+        <div id="projects-grid" class="projects-grid">
+          <div class="status-note">Loading repositories...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built with AWS S3 · CloudFront · Terraform · GitHub Actions
+  </footer>
+
+  <script>
+    // 1. Replace with your GitHub username
+    const GITHUB_USERNAME = "chliwei199";
+
+    // 2. Edit your experience here — ordered from OLDEST (top) to LATEST (bottom).
+    //    Items automatically alternate Left and Right on desktop.
+    const EXPERIENCE = [
+      {
+        period: "2019 – 2021",
+        role: "Junior Software Engineer (Sample)",
+        company: "Example Tech Co. · Taipei",
+        description:
+          "Built internal web tools, wrote REST APIs, and learned Linux server deployment and SQL database design.",
+        tags: ["HTML/CSS", "JavaScript", "Python", "SQL"]
+      },
+      {
+        period: "2021 – 2023",
+        role: "Backend Engineer (Sample)",
+        company: "Cloud Systems Ltd. · Taichung",
+        description:
+          "Designed microservices, containerized workloads with Docker, and automated testing and builds using GitHub Actions.",
+        tags: ["Docker", "Node.js", "PostgreSQL", "CI/CD"]
+      },
+      {
+        period: "2023 – 2025",
+        role: "DevOps / Cloud Engineer (Sample)",
+        company: "ScaleOps Studio · Remote",
+        description:
+          "Managed AWS infrastructure as code with Terraform, secured static hosting with S3 + CloudFront OAC, and practiced Kubernetes deployments.",
+        tags: ["AWS", "Terraform", "Kubernetes", "GitHub OIDC"]
+      },
+      {
+        period: "2025 – Present",
+        role: "Senior Cloud & Platform Engineer (Sample)",
+        company: "Current Company · Hybrid",
+        description:
+          "Leading cloud cost optimization, serverless architecture, and integrating LLM-powered developer tools into production workflows.",
+        tags: ["AWS Lambda", "IaC", "LLM / AI", "Architecture"]
+      }
+    ];
+
+    function renderTimeline(items) {
+      const container = document.getElementById("timeline");
+      container.innerHTML = items
+        .map((item, idx) => {
+          const side = idx % 2 === 0 ? "left" : "right";
+          const isLatest = idx === items.length - 1 ? "latest" : "";
+          const tagsHtml = item.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+
+          return `
+            <article class="timeline-item ${side} ${isLatest}">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <span class="period">${item.period}</span>
+                <h3 class="role">${item.role}</h3>
+                <div class="company">${item.company}</div>
+                <p class="description">${item.description}</p>
+                <div class="tags">${tagsHtml}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadGitHubProjects(username) {
+      const grid = document.getElementById("projects-grid");
+      if (!username || username === "chliwei199") {
+        grid.innerHTML =
+          '<div class="status-note">Update <code>GITHUB_USERNAME</code> in <code>index.html</code> to load your live repositories automatically.</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=6`
+        );
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const repos = await res.json();
+        const filtered = repos.filter((r) => !r.fork);
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="status-note">No public repositories found yet.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (r) => `
+            <article class="project-card">
+              <h3><a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a></h3>
+              <p>${r.description ?? "No description provided yet."}</p>
+              <div class="project-meta">
+                <span>${r.language ?? "Code"}</span>
+                <span>★ ${r.stargazers_count}</span>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+      } catch (err) {
+        grid.innerHTML =
+          '<div class="status-note">Unable to load GitHub repositories right now (rate limit or network error).</div>';
+      }
+    }
+
+    renderTimeline(EXPERIENCE);
+    loadGitHubProjects(GITHUB_USERNAME);
+  </script>
+</body>
+</html>
