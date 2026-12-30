@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Experience &amp; Projects</title>
+  <title>Lin-Wei (Vito) Chen — Senior Platform &amp; DevOps Engineer</title>
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
+      --surface-alt: #f1f5f9;
       --text: #0f172a;
       --muted: #475569;
       --subtle: #64748b;
       --border: #e2e8f0;
       --accent: #2563eb;
+      --accent-dark: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-ring: rgba(37, 99, 235, 0.16);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --success: #059669;
+      --success-soft: #ecfdf5;
       --radius: 14px;
+      --radius-sm: 10px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -29,71 +37,198 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header / Hero */
-    header {
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    header.hero {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 64px 0 52px;
-      text-align: center;
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-soft);
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: clamp(2rem, 4vw, 2.75rem);
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       color: var(--text);
     }
 
+    .hero-role {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+
     .subtitle {
-      max-width: 620px;
-      margin: 0 auto 24px;
-      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 0 22px;
+      font-size: 0.98rem;
       color: var(--muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--subtle);
+      margin-bottom: 24px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .hero-links {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-primary {
@@ -102,7 +237,7 @@
     }
 
     .btn-primary:hover {
-      background: #1d4ed8;
+      background: var(--accent-dark);
       transform: translateY(-1px);
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
@@ -110,7 +245,7 @@
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
     .btn-secondary:hover {
@@ -118,30 +253,104 @@
       transform: translateY(-1px);
     }
 
-    /* Section Headings */
+    .hero-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6 60%, #60a5fa);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.26);
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
+
+    .hero-avatar span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* Impact Metrics */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .metric-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .metric-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    /* Sections */
     section {
-      padding: 64px 0;
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
     }
 
     .section-header h2 {
       margin: 0 0 8px;
-      font-size: 1.75rem;
-      font-weight: 700;
+      font-size: 1.7rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .section-header p {
-      margin: 0;
+      margin: 0 auto;
+      max-width: 640px;
       color: var(--subtle);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    /* Alternating Left / Right Timeline (Oldest → Latest) */
+    /* Career Timeline (Latest at top -> Earliest at bottom) */
+    .timeline-axis-labels {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 14px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
     .timeline {
       position: relative;
       padding: 12px 0;
@@ -154,14 +363,14 @@
       bottom: 0;
       left: 50%;
       width: 2px;
-      background: linear-gradient(to bottom, #cbd5e1, var(--accent));
+      background: linear-gradient(to bottom, var(--accent), #cbd5e1);
       transform: translateX(-50%);
     }
 
     .timeline-item {
       position: relative;
       width: 50%;
-      padding: 0 36px 36px;
+      padding: 0 34px 32px;
     }
 
     .timeline-item:last-child {
@@ -180,7 +389,7 @@
 
     .timeline-dot {
       position: absolute;
-      top: 22px;
+      top: 24px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -190,13 +399,8 @@
       z-index: 2;
     }
 
-    .timeline-item.left .timeline-dot {
-      right: -7px;
-    }
-
-    .timeline-item.right .timeline-dot {
-      left: -7px;
-    }
+    .timeline-item.left .timeline-dot { right: -7px; }
+    .timeline-item.right .timeline-dot { left: -7px; }
 
     .timeline-item.latest .timeline-dot {
       width: 16px;
@@ -204,13 +408,8 @@
       box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.24);
     }
 
-    .timeline-item.left.latest .timeline-dot {
-      right: -8px;
-    }
-
-    .timeline-item.right.latest .timeline-dot {
-      left: -8px;
-    }
+    .timeline-item.left.latest .timeline-dot { right: -8px; }
+    .timeline-item.right.latest .timeline-dot { left: -8px; }
 
     .timeline-card {
       background: var(--surface);
@@ -228,12 +427,12 @@
     }
 
     .timeline-item.latest .timeline-card {
-      border-color: rgba(37, 99, 235, 0.35);
+      border-color: rgba(37, 99, 235, 0.38);
     }
 
     .period {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -246,22 +445,40 @@
 
     .role {
       margin: 0 0 4px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .company {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--subtle);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .description {
+    .highlights {
       margin: 0 0 14px;
-      font-size: 0.94rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .highlights li {
+      margin-bottom: 6px;
+    }
+
+    .highlights li:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item.left .highlights {
+      text-align: right;
+    }
+
+    .timeline-item.right .highlights {
+      text-align: left;
     }
 
     .tags {
@@ -275,101 +492,494 @@
     }
 
     .tag {
-      font-size: 0.76rem;
-      font-weight: 500;
+      font-size: 0.75rem;
+      font-weight: 600;
       color: var(--muted);
-      background: #f1f5f9;
+      background: var(--surface-alt);
       padding: 3px 9px;
       border-radius: 6px;
     }
 
-    .timeline-axis-labels {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* Projects Grid */
-    .projects-section {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .projects-grid {
+    /* Skills Grid */
+    .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
     }
 
-    .project-card {
-      display: flex;
-      flex-direction: column;
+    .skill-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .project-card:hover {
+    .skill-card h3 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Publication Card */
+    .pub-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .pub-venue {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .pub-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pub-role {
+      font-size: 0.88rem;
+      color: var(--subtle);
+      margin: 0;
+    }
+
+    /* Blog Section */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .post-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+    }
+
+    .post-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
-    .project-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      margin-bottom: 10px;
     }
 
-    .project-card h3 a {
+    .post-category {
+      font-weight: 700;
       color: var(--accent);
-      text-decoration: none;
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .project-card h3 a:hover {
-      text-decoration: underline;
+    .post-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
     }
 
-    .project-card p {
+    .post-card p {
       margin: 0 0 16px;
       font-size: 0.9rem;
       color: var(--muted);
       flex-grow: 1;
     }
 
-    .project-meta {
-      font-size: 0.82rem;
-      color: var(--subtle);
-      display: flex;
-      justify-content: space-between;
+    .read-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
       align-items: center;
+      gap: 4px;
     }
 
-    .status-note {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 28px;
+    /* Technical Docs Layout */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .docs-sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .docs-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--bg);
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .docs-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+      background: var(--surface);
+    }
+
+    .doc-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--subtle);
+      margin: 12px 6px 6px;
+    }
+
+    .doc-group-label:first-of-type {
+      margin-top: 2px;
+    }
+
+    .doc-nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .doc-nav-item:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .doc-nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .docs-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .doc-breadcrumb {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .docs-content h2 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-updated {
+      font-size: 0.84rem;
+      color: var(--subtle);
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .docs-content h3 {
+      margin: 24px 0 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .docs-content p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .docs-content ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .docs-content li {
+      margin-bottom: 6px;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 14px 0 20px;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      margin: 16px 0;
+    }
+
+    /* Article Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 740px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .modal h2 {
+      margin: 10px 36px 8px 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-body p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0 0 14px;
+    }
+
+    .modal-body h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .modal-body ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
       font-size: 0.94rem;
     }
 
     /* Footer */
     footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
       text-align: center;
-      padding: 36px 24px;
+      padding: 32px 24px;
       font-size: 0.85rem;
       color: var(--subtle);
     }
 
-    /* Mobile: Collapse to single-column left spine */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-avatar {
+        display: none;
+      }
+
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .docs-sidebar {
+        position: static;
+      }
+    }
+
     @media (max-width: 720px) {
+      .nav-inner {
+        height: auto;
+        padding: 12px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        padding: 6px 12px;
+        font-size: 0.82rem;
+      }
+
       .timeline::before {
         left: 16px;
       }
@@ -391,109 +1001,467 @@
         right: auto;
       }
 
+      .timeline-item.left .highlights {
+        text-align: left;
+      }
+
       .timeline-item.left .tags {
         justify-content: flex-start;
+      }
+
+      .docs-content,
+      .modal {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-strip {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <span class="badge">Cloud &amp; Software Developer</span>
-      <h1>My Portfolio</h1>
-      <p class="subtitle">
-        Hosted on AWS S3 + CloudFront, provisioned with Terraform (IaC), and deployed automatically with GitHub Actions OIDC.
-      </p>
-      <div class="hero-links">
-        <a class="btn btn-primary" href="#experience">Experience Timeline</a>
-        <a class="btn btn-secondary" href="#projects">GitHub Projects</a>
-        <a class="btn btn-secondary" href="https://github.com/chliwei199" target="_blank" rel="noopener">GitHub Profile</a>
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" id="brand-home" href="#experience">
+        <span class="brand-mark">VC</span>
+        <span>Lin-Wei (Vito) Chen</span>
+      </a>
+      <div class="nav-tabs" role="tablist" aria-label="Site sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="experience">Experience</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="docs">Technical Docs</button>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
-    <section id="experience">
+  <!-- TAB 1: EXPERIENCE & OVERVIEW -->
+  <div id="panel-experience" class="tab-panel active" role="tabpanel">
+    <header class="hero">
       <div class="container">
-        <div class="section-header">
-          <h2>Experience Timeline</h2>
-          <p>Ordered chronologically from earliest role to latest (replace sample entries in the script below).</p>
-        </div>
-
-        <div class="timeline-axis-labels">
-          <span>Earliest</span>
-          <span>Latest</span>
-        </div>
-
-        <div id="timeline" class="timeline" aria-label="Experience timeline from earliest to latest"></div>
-      </div>
-    </section>
-
-    <section id="projects" class="projects-section">
-      <div class="container">
-        <div class="section-header">
-          <h2>GitHub Projects</h2>
-          <p>Automatically loaded from GitHub's public REST API.</p>
-        </div>
-        <div id="projects-grid" class="projects-grid">
-          <div class="status-note">Loading repositories...</div>
+        <div class="hero-grid">
+          <div>
+            <span class="badge">Platform Engineering · DevOps · AIOps</span>
+            <h1>Lin-Wei (Vito) Chen</h1>
+            <p class="hero-role">Senior Platform &amp; DevOps Engineer</p>
+            <p class="subtitle">
+              Senior Platform Engineer and Team Lead specializing in cloud-native infrastructure, CI/CD reliability, and internal developer tooling—backed by strong Java backend roots and practical AIOps experience. Focused on reducing operational toil, improving system reliability, and mentoring engineering teams.
+            </p>
+            <div class="hero-links">
+              <button class="btn btn-primary" type="button" data-goto-tab="docs">Browse Technical Docs</button>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/vito-chen-93895213a/" target="_blank" rel="noopener">LinkedIn Profile</a>
+            </div>
+          </div>
+          <div class="hero-avatar" aria-hidden="true">
+            VC
+            <span>SRE · DevOps</span>
+          </div>
         </div>
       </div>
+    </header>
+
+    <main>
+      <section id="experience">
+        <div class="container">
+          <div class="section-header">
+            <h2>Career Timeline</h2>
+          </div>
+
+          <div class="timeline-axis-labels">
+            <span>Latest · Present</span>
+          </div>
+
+          <div id="timeline" class="timeline" aria-label="Experience timeline from latest to earliest"></div>
+
+          <div class="timeline-axis-labels">
+            <span>Earliest · Feb 2014</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>Technical Skills</h2>
+            <p>Core technologies across cloud orchestration, automation, observability, AIOps, and backend systems.</p>
+          </div>
+          <div id="skills-grid" class="skills-grid"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <h2>Publications</h2>
+            <p>Peer-reviewed internal research on statistical process control and software engineering.</p>
+          </div>
+          <article class="pub-card">
+            <div class="pub-venue">Micron TLP Journal – Data &amp; Software</div>
+            <h3 class="pub-title">"Control Limit Estimation for Rolling Static Part Average Testing using an Improved Yeo-Johnson transformation with IQR Outlier Removal."</h3>
+            <p class="pub-role">3rd Author</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TAB 3: TECHNICAL DOCUMENTATION -->
+  <div id="panel-docs" class="tab-panel" role="tabpanel">
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Technical Documentation</h2>
+          <p>Internal-style runbooks, architecture guides, and operational standards for platform infrastructure, CI/CD, and AIOps.</p>
+        </div>
+
+        <div class="docs-layout">
+          <aside class="docs-sidebar" aria-label="Documentation navigation">
+            <input
+              id="docs-search"
+              class="docs-search"
+              type="search"
+              placeholder="Search docs &amp; runbooks..."
+              aria-label="Search technical documentation"
+            />
+            <div id="docs-nav"></div>
+          </aside>
+          <article id="docs-content" class="docs-content"></article>
+        </div>
+      </div>
     </section>
-  </main>
+  </div>
 
   <footer>
-    Built with AWS S3 · CloudFront · Terraform · GitHub Actions
+    <div class="container">
+      Lin-Wei (Vito) Chen · Senior Platform &amp; DevOps Engineer
+    </div>
   </footer>
 
-  <script>
-    // 1. Replace with your GitHub username
-    const GITHUB_USERNAME = "chliwei199";
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    // 2. Edit your experience here — ordered from OLDEST (top) to LATEST (bottom).
-    //    Items automatically alternate Left and Right on desktop.
+  <script>
+    // Ascending Experience Timeline (Earliest -> Latest)
     const EXPERIENCE = [
       {
-        period: "2019 – 2021",
-        role: "Junior Software Engineer (Sample)",
-        company: "Example Tech Co. · Taipei",
-        description:
-          "Built internal web tools, wrote REST APIs, and learned Linux server deployment and SQL database design.",
-        tags: ["HTML/CSS", "JavaScript", "Python", "SQL"]
+        period: "Feb 2014 – Aug 2016",
+        role: "Software Application Engineer",
+        company: "Himax Technologies, Inc · Hsinchu, Taiwan",
+        highlights: [
+          "Verified display integrated circuits and analyzed MIPI Display Serial Interface (DSI) protocols.",
+          "Developed customized client UI software, earning strong client satisfaction ratings.",
+          "Built software analysis tools and debugging programs to improve product efficiency."
+        ],
+        tags: ["MIPI DSI", "IC Verification", "Client UI", "Debugging Tools"]
       },
       {
-        period: "2021 – 2023",
-        role: "Backend Engineer (Sample)",
-        company: "Cloud Systems Ltd. · Taichung",
-        description:
-          "Designed microservices, containerized workloads with Docker, and automated testing and builds using GitHub Actions.",
-        tags: ["Docker", "Node.js", "PostgreSQL", "CI/CD"]
+        period: "Mar 2017 – Aug 2018",
+        role: "Software Developer",
+        company: "Acer · Taipei, Taiwan",
+        highlights: [
+          "Implemented RESTful APIs and integrated third-party APIs (Google, Facebook) to increase site traffic.",
+          "Built infrastructure models and computing logic flows for a social media chatbot.",
+          "Developed a localization tool processing 100K Excel files per minute and adopted Docker for local development."
+        ],
+        tags: ["REST APIs", "Docker", "ChatBot", "Full-Stack"]
       },
       {
-        period: "2023 – 2025",
-        role: "DevOps / Cloud Engineer (Sample)",
-        company: "ScaleOps Studio · Remote",
-        description:
-          "Managed AWS infrastructure as code with Terraform, secured static hosting with S3 + CloudFront OAC, and practiced Kubernetes deployments.",
-        tags: ["AWS", "Terraform", "Kubernetes", "GitHub OIDC"]
+        period: "Jan 2019 – Feb 2019",
+        role: "Software Developer",
+        company: "Datalex · Manchester, England",
+        highlights: [
+          "Traced and optimized airline fare search components, cutting search times in half.",
+          "Studied ATPCO documentation and contributed production code to a large agile codebase."
+        ],
+        tags: ["Performance Tuning", "ATPCO", "Agile", "Java"]
       },
       {
-        period: "2025 – Present",
-        role: "Senior Cloud & Platform Engineer (Sample)",
-        company: "Current Company · Hybrid",
-        description:
-          "Leading cloud cost optimization, serverless architecture, and integrating LLM-powered developer tools into production workflows.",
-        tags: ["AWS Lambda", "IaC", "LLM / AI", "Architecture"]
+        period: "Apr 2019 – Sep 2020",
+        role: "Junior Software Developer",
+        company: "Air Black Box · Manchester, England",
+        highlights: [
+          "Implemented Java aviation APIs based on industry API specifications.",
+          "Built E2E and unit tests with Cucumber-JVM and containerized test suites with WebDriver in Docker.",
+          "Maintained Jenkins CI/CD pipelines and supported AWS ECR maintenance tasks in a Scrum team."
+        ],
+        tags: ["Java", "Cucumber-JVM", "Docker", "Jenkins", "AWS ECR"]
+      },
+      {
+        period: "Sep 2020 – Present",
+        role: "Sr Engineer, TSRSIG Apps Design",
+        company: "Micron Technology Inc. · Taichung, Taiwan",
+        highlights: [
+          "Automated maintenance across 150 servers with Ansible AWX, reducing manual requests by 87%–93% (15 to 1–2/mo) and handing operations over to SRE.",
+          "Migrated distributed systems from Mesos to Nomad, supported OpenShift migrations, and lowered on-call rate from 42% to 10%.",
+          "Cut MongoDB backup time by 59% (22h to 9h) and resolved an SSH bottleneck, slashing setup time by 99.98% (2 weeks to 5 minutes).",
+          "Lowered Jenkins deployment failure rate from 20% to 3% and built an OpenCode CI/CD agent with Jenkins and Bitbucket, cutting debugging time by 94.4% (3h to 10m).",
+          "Built Argus (Grafana AI alert triage agent) saving 1–2 hours per alert, and deployed Arize Phoenix to trace 100% of LLM requests—cutting processing time by 56.1% (220.12s to 96.74s).",
+          "Led a Scrum team of 4–5 junior developers, integrating Loki + Grafana dashboards and maintaining MTSBL Cloud APIs."
+        ],
+        tags: ["Ansible AWX", "Nomad", "OpenShift", "Jenkins", "Grafana", "Arize Phoenix", "AIOps", "Team Lead"]
       }
     ];
 
+    const SKILLS = [
+      {
+        title: "Cloud & Orchestration",
+        items: ["AWS", "Google Cloud Platform (GCP)", "Kubernetes (K8s)", "OpenShift", "HashiCorp Nomad"]
+      },
+      {
+        title: "CI/CD & Automation",
+        items: ["Jenkins", "Argo CD", "Bitbucket", "Ansible AWX", "Rundeck"]
+      },
+      {
+        title: "Observability & AIOps",
+        items: ["Grafana", "Loki", "Prometheus", "Arize Phoenix", "OpenCode", "Claude (LLM integration)"]
+      },
+      {
+        title: "Languages",
+        items: ["Java", "Python", "SQL", "Shell Scripting", "JavaScript"]
+      },
+      {
+        title: "Backend & APIs",
+        items: ["Spring Boot", "Spring Cloud", "Hibernate", "MyBatis", "gRPC", "JUnit"]
+      },
+      {
+        title: "Databases",
+        items: ["MySQL", "MongoDB", "Redis"]
+      }
+    ];
+
+    const DOCS = [
+      {
+        id: "awx-automation",
+        group: "Platform & Automation",
+        title: "Ansible AWX Maintenance Standard",
+        updated: "Reference Runbook · 150+ Managed Hosts",
+        html: `
+          <p>Standardized workflow for executing scheduled patching, service restarts, and post-change verification across managed production servers using Ansible AWX.</p>
+          <h3>1. Pre-Flight Requirements</h3>
+          <ul>
+            <li>Verify target host group inventory is synchronized and reachable.</li>
+            <li>Confirm rollback snapshot or backup window status (MongoDB backups run in ~9 hours after pipeline optimization).</li>
+            <li>Ensure the maintenance window is logged for SRE handover visibility.</li>
+          </ul>
+          <h3>2. Example Playbook Structure</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+            <pre><code>- name: Rolling host maintenance
+  hosts: app_tier
+  serial: "20%"
+  become: true
+  tasks:
+    - name: Verify service health before change
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/health"
+        status_code: 200
+
+    - name: Apply OS package updates
+      ansible.builtin.package:
+        name: "*"
+        state: latest
+
+    - name: Confirm post-change readiness
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/health"
+        status_code: 200</code></pre>
+          </div>
+          <div class="callout">
+            <strong>Operational note:</strong> Using batched <code>serial</code> execution with automated health checks helped reduce manual maintenance requests by 87%–93% (from 15 to 1–2 per month).
+          </div>
+        `
+      },
+      {
+        id: "ssh-setup-checklist",
+        group: "Platform & Automation",
+        title: "SSH Environment Setup Checklist",
+        updated: "Troubleshooting Guide · Setup Time Target: ~5 min",
+        html: `
+          <p>Fast diagnostic checklist designed to eliminate recurring SSH connectivity bottlenecks during environment provisioning and host upgrades.</p>
+          <h3>Quick Verification Steps</h3>
+          <ul>
+            <li>Check network path, bastion reachability, and security group rules on port 22.</li>
+            <li>Validate key permissions (<code>0600</code> on private keys, <code>0700</code> on <code>~/.ssh</code>).</li>
+            <li>Confirm target host <code>sshd</code> configuration and user account mapping.</li>
+          </ul>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+            <pre><code>chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ed25519
+ssh -vvv -o ConnectTimeout=10 deploy@target-host "hostname && uptime"</code></pre>
+          </div>
+        `
+      },
+      {
+        id: "jenkins-bitbucket-agent",
+        group: "CI/CD & Release",
+        title: "Jenkins + Bitbucket AI Failure Triage",
+        updated: "CI/CD Guide · Target Debug Time: ~10 min",
+        html: `
+          <p>Architecture guide for integrating an OpenCode-based CI/CD debugging agent with Jenkins pipelines and Bitbucket repositories to triage build failures automatically.</p>
+          <h3>Pipeline Flow</h3>
+          <ul>
+            <li><strong>1. Build Failure Hook:</strong> Jenkins <code>post { failure { ... } }</code> captures the tail of the console log and build metadata.</li>
+            <li><strong>2. Context Enrichment:</strong> Fetch commit diff summary from Bitbucket to narrow the probable change set.</li>
+            <li><strong>3. Agent Analysis:</strong> OpenCode classifies the failure (compile error, dependency, test flake, or infra issue) and emits actionable fix steps.</li>
+            <li><strong>4. Feedback Loop:</strong> Attach concise recommendations back to the build notification for rapid turnaround.</li>
+          </ul>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+            <pre><code>post {
+  failure {
+    sh 'python3 scripts/triage_build.py --build-url "$BUILD_URL" --log-tail 400'
+  }
+}</code></pre>
+          </div>
+        `
+      },
+      {
+        id: "release-reliability",
+        group: "CI/CD & Release",
+        title: "Release Reliability & Quality Gates",
+        updated: "Standard · Target Failure Rate: < 3%",
+        html: `
+          <p>Practices used to reduce Jenkins deployment failure rates from 20% down to 3% across recurring version releases.</p>
+          <h3>Mandatory Gates</h3>
+          <ul>
+            <li>Automated unit and integration tests (JUnit / Cucumber-JVM) containerized in Docker for deterministic runs.</li>
+            <li>Query validation checks before deploying database-touching API updates.</li>
+            <li>Argo CD / Nomad / OpenShift health checks verifying readiness probes before shifting traffic.</li>
+          </ul>
+        `
+      },
+      {
+        id: "grafana-loki-argus",
+        group: "Observability & AIOps",
+        title: "Grafana, Loki & Argus Alert Triage",
+        updated: "Observability Stack · Grafana + Prometheus + Loki",
+        html: `
+          <p>Unified observability pattern combining Prometheus metrics, Loki centralized logs, and Argus AI-assisted alert triage.</p>
+          <h3>Dashboard &amp; Alerting Baseline</h3>
+          <ul>
+            <li>Track API request rate, error ratio, and p95 latency per service in Grafana.</li>
+            <li>Correlate alert annotations with Loki log streams using consistent service labels.</li>
+            <li>Route high-priority alerts through Argus to produce an initial diagnosis summary before human escalation.</li>
+          </ul>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+            <pre><code>{service="mtsbl-api", env="prod"} |= "ERROR" | json | line_format "{{.trace_id}} {{.msg}}"</code></pre>
+          </div>
+        `
+      },
+      {
+        id: "phoenix-llm-tracing",
+        group: "Observability & AIOps",
+        title: "Arize Phoenix LLM Observability",
+        updated: "AIOps Standard · 100% Request Tracing",
+        html: `
+          <p>Configuration standard for tracing internal LLM requests, managing prompt revisions centrally, and benchmarking model upgrades.</p>
+          <h3>Best Practices</h3>
+          <ul>
+            <li>Trace 100% of production LLM calls so latency spikes and workflow bugs are reproducible.</li>
+            <li>Version prompts centrally rather than hard-coding them inside service builds.</li>
+            <li>Compare end-to-end trace durations before and after model migrations (e.g., cutting latency from 220.12s to 96.74s).</li>
+          </ul>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+            <pre><code># Verify trace export endpoint health before promoting prompt changes
+export PHOENIX_COLLECTOR_ENDPOINT="https://phoenix.internal.example/v1/traces"
+python3 -m app.verify_traces --sample-size 20</code></pre>
+          </div>
+        `
+      },
+      {
+        id: "cloud-api-validation",
+        group: "Core Systems & APIs",
+        title: "Cloud APIs & Query Validation Pattern",
+        updated: "Backend Guide · Java / Spring Boot / SQL & NoSQL",
+        html: `
+          <p>Design guidelines from the MTSBL platform for high-availability Cloud APIs, load balancing, and defensive database query validation.</p>
+          <h3>Core Principles</h3>
+          <ul>
+            <li>Validate query parameters, pagination bounds, and filter keys at the API boundary before hitting MySQL or MongoDB.</li>
+            <li>Use shared core libraries for consistent error envelopes, logging correlation, and timeouts.</li>
+            <li>Pair cloud load balancing with lightweight readiness endpoints for zero-downtime host upgrades.</li>
+          </ul>
+        `
+      }
+    ];
+
+    // State
+    let activeDocId = DOCS[0].id;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Copy failed");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-goto-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.gotoTab));
+    });
+
+    document.getElementById("brand-home").addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("experience");
+    });
+
+    // Render Experience Timeline (Latest at top -> Earliest at bottom)
     function renderTimeline(items) {
       const container = document.getElementById("timeline");
-      container.innerHTML = items
+      const ordered = [...items].reverse();
+      container.innerHTML = ordered
         .map((item, idx) => {
           const side = idx % 2 === 0 ? "left" : "right";
-          const isLatest = idx === items.length - 1 ? "latest" : "";
+          const isLatest = idx === 0 ? "latest" : "";
+          const highlightsHtml = item.highlights.map((h) => `<li>${h}</li>`).join("");
           const tagsHtml = item.tags.map((t) => `<span class="tag">${t}</span>`).join("");
 
           return `
@@ -503,7 +1471,7 @@
                 <span class="period">${item.period}</span>
                 <h3 class="role">${item.role}</h3>
                 <div class="company">${item.company}</div>
-                <p class="description">${item.description}</p>
+                <ul class="highlights">${highlightsHtml}</ul>
                 <div class="tags">${tagsHtml}</div>
               </div>
             </article>
@@ -512,49 +1480,102 @@
         .join("");
     }
 
-    async function loadGitHubProjects(username) {
-      const grid = document.getElementById("projects-grid");
-      if (!username || username === "chliwei199") {
-        grid.innerHTML =
-          '<div class="status-note">Update <code>GITHUB_USERNAME</code> in <code>index.html</code> to load your live repositories automatically.</div>';
+    // Render Skills
+    function renderSkills() {
+      const grid = document.getElementById("skills-grid");
+      grid.innerHTML = SKILLS.map(
+        (group) => `
+          <article class="skill-card">
+            <h3>${group.title}</h3>
+            <div class="tags">
+              ${group.items.map((item) => `<span class="tag">${item}</span>`).join("")}
+            </div>
+          </article>
+        `
+      ).join("");
+    }
+
+    // Technical Docs Sidebar & Reader
+    function renderDocsNav(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = DOCS.filter(
+        (d) =>
+          !q ||
+          d.title.toLowerCase().includes(q) ||
+          d.group.toLowerCase().includes(q) ||
+          d.html.toLowerCase().includes(q)
+      );
+
+      const nav = document.getElementById("docs-nav");
+      if (!filtered.length) {
+        nav.innerHTML = `<p style="font-size:0.86rem;color:var(--subtle);padding:8px 6px;">No matching docs found.</p>`;
         return;
       }
 
-      try {
-        const res = await fetch(
-          `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=6`
-        );
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-        const repos = await res.json();
-        const filtered = repos.filter((r) => !r.fork);
+      const groups = {};
+      filtered.forEach((d) => {
+        if (!groups[d.group]) groups[d.group] = [];
+        groups[d.group].push(d);
+      });
 
-        if (!filtered.length) {
-          grid.innerHTML = '<div class="status-note">No public repositories found yet.</div>';
-          return;
-        }
-
-        grid.innerHTML = filtered
-          .map(
-            (r) => `
-            <article class="project-card">
-              <h3><a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a></h3>
-              <p>${r.description ?? "No description provided yet."}</p>
-              <div class="project-meta">
-                <span>${r.language ?? "Code"}</span>
-                <span>★ ${r.stargazers_count}</span>
-              </div>
-            </article>
+      nav.innerHTML = Object.entries(groups)
+        .map(
+          ([groupName, items]) => `
+            <div class="doc-group-label">${groupName}</div>
+            ${items
+              .map(
+                (item) => `
+                  <button
+                    type="button"
+                    class="doc-nav-item ${item.id === activeDocId ? "active" : ""}"
+                    data-doc-id="${item.id}"
+                  >
+                    ${item.title}
+                  </button>
+                `
+              )
+              .join("")}
           `
-          )
-          .join("");
-      } catch (err) {
-        grid.innerHTML =
-          '<div class="status-note">Unable to load GitHub repositories right now (rate limit or network error).</div>';
-      }
+        )
+        .join("");
+
+      nav.querySelectorAll(".doc-nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDocId = btn.dataset.docId;
+          renderDocsNav(document.getElementById("docs-search").value);
+          renderDocContent();
+        });
+      });
     }
 
+    function renderDocContent() {
+      const doc = DOCS.find((d) => d.id === activeDocId) || DOCS[0];
+      const pane = document.getElementById("docs-content");
+      pane.innerHTML = `
+        <div class="doc-breadcrumb">${doc.group}</div>
+        <h2>${doc.title}</h2>
+        <div class="doc-updated">${doc.updated}</div>
+        ${doc.html}
+      `;
+
+      pane.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.parentElement.querySelector("code").innerText;
+          copyText(code, "Snippet copied");
+        });
+      });
+    }
+
+    document.getElementById("docs-search").addEventListener("input", (e) => {
+      renderDocsNav(e.target.value);
+    });
+
+    // Init
     renderTimeline(EXPERIENCE);
-    loadGitHubProjects(GITHUB_USERNAME);
+    renderSkills();
+    renderBlog();
+    renderDocsNav();
+    renderDocContent();
   </script>
 </body>
 </html>
